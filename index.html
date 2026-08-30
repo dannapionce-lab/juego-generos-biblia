@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Géneros Literarios de la Biblia</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background: linear-gradient(135deg, #f5ead7, #e7d2b5);
+            color: #35271e;
+        }
+
+        header {
+            background: #4b3022;
+            color: white;
+            text-align: center;
+            padding: 35px 20px;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 38px;
+        }
+
+        header p {
+            margin-top: 10px;
+            font-size: 18px;
+        }
+
+        .contenedor {
+            max-width: 1100px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        .instrucciones {
+            background: white;
+            padding: 20px;
+            border-radius: 18px;
+            text-align: center;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.12);
+        }
+
+        .instrucciones h2 {
+            margin-top: 0;
+        }
+
+        .juego {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+        }
+
+        .panel {
+            background: rgba(255,255,255,0.95);
+            padding: 20px;
+            border-radius: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.12);
+        }
+
+        .panel h2 {
+            text-align: center;
+            color: #4b3022;
+        }
+
+        /* Géneros */
+
+        .genero {
+            background: #f4dfbd;
+            border: 2px solid #c99b62;
+            padding: 15px;
+            margin: 12px 0;
+            border-radius: 12px;
+            cursor: grab;
+            font-weight: bold;
+            text-align: center;
+            transition: 0.2s;
+        }
+
+        .genero:hover {
+            transform: scale(1.02);
+            background: #eed2a7;
+        }
+
+        .genero.seleccionado {
+            outline: 4px solid #8d5c35;
+        }
+
+        .genero.completado {
+            opacity: 0.35;
+            cursor: default;
+        }
+
+        /* Respuestas */
+
+        .respuesta {
+            background: #f8f4ee;
+            border: 2px dashed #b99b7c;
+            padding: 15px;
+            margin: 12px 0;
+            border-radius: 12px;
+            min-height: 80px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .respuesta:hover {
+            background: #eee2d2;
+        }
+
+        .respuesta.encima {
+            border-color: #7b4f30;
+            background: #e9d5bc;
+        }
+
+        .respuesta.correcta {
+            background: #d9f0dc;
+            border: 2px solid #4d9956;
+        }
+
+        .respuesta.incorrecta {
+            background: #f5d5d5;
+            border: 2px solid #bd5555;
+        }
+
+        .respuesta strong {
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        /* Puntuación */
+
+        #resultado {
+            text-align: center;
+            font-size: 22px;
+            font-weight: bold;
+            margin: 25px 0;
+            min-height: 30px;
+        }
+
+        .puntuacion {
+            text-align: center;
+            font-size: 20px;
+            font-weight: bold;
+            margin: 15px;
+        }
+
+        /* Botón */
+
+        button {
+            display: block;
+            margin: 0 auto 30px;
+            padding: 14px 28px;
+            border: none;
+            border-radius: 12px;
+            background: #4b3022;
+            color: white;
+            font-size: 17px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #6a4631;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #6d5b4d;
+        }
+
+        /* Adaptación para celulares */
+
+        @media (max-width: 750px) {
+
+            header h1 {
+                font-size: 28px;
+            }
+
+            .juego {
+                grid-template-columns: 1fr;
+            }
+
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+
+    <h1>📖 Géneros Literarios de la Biblia</h1>
+
+    <p>
+        🎮 Juego interactivo: ¡Une cada género con su característica!
+    </p>
+
+</header>
+
+
+<div class="contenedor">
+
+    <div class="instrucciones">
+
+        <h2>🧩 ¿Cómo jugar?</h2>
+
+        <p>
+            Arrastra cada género literario hasta la característica
+            que le corresponde.
+        </p>
+
+        <p>
+            💡 También puedes hacer clic en un género y después
+            hacer clic en su respuesta.
+        </p>
+
+    </div>
+
+
+    <div class="puntuacion">
+
+        ⭐ Puntuación:
+        <span id="puntos">0</span> / 8
+
+    </div>
+
+
+    <div class="juego">
+
+        <!-- COLUMNA DE GÉNEROS -->
+
+        <section class="panel">
+
+            <h2>📚 Géneros literarios</h2>
+
+            <div id="generos">
+
+                <div class="genero"
+                     draggable="true"
+                     data-genero="historico">
+
+                    🏺 Histórico
+
+                </div>
+
+
+                <div class="genero"
+                     draggable="true"
+                     data-genero="legendario">
+
+                    🏹 Legendario
+
+                </div>
+
+
+                <div class="genero"
+                     draggable="true"
+                     data-genero="mitologico">
+
+                    ⚡ Mitológico
+
+                </div>
+
+
+                <div class="genero"
+                     draggable="true"
+                     data-genero="profetico">
+
+                    🔮 Profético
+
+                </div>
+
+
+                <div class="genero"
+                     draggable="true"
+                     data-genero="sapiencial">
+
+                    🧠 Sapiencial
+
+                </div>
+
+
+                <div class="genero"
+                     draggable="true"
+                     data-genero="poetico">
+
+                    🎵 Poético
+
+                </div>
+
+
+                <div class="genero"
+                     draggable="true"
+                     data-genero="epistolas">
+
+                    ✉️ Epístolas
+
+                </div>
+
+
+                <div class="genero"
+                     draggable="true"
+                     data-genero="apocaliptico">
+
+                    🌅 Apocalíptico
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- COLUMNA DE CARACTERÍSTICAS -->
+
+        <section class="panel">
+
+            <h2>💡 Características</h2>
+
+
+            <div class="respuesta"
+                 data-respuesta="epistolas">
+
+                <strong>
+                    Son cartas dirigidas a personas o comunidades
+                    para enseñar y aconsejar.
+                </strong>
+
+                <small>
+                    Suelta aquí el género correspondiente.
+                </small>
+
+            </div>
+
+
+            <div class="respuesta"
+                 data-respuesta="poetico">
+
+                <strong>
+                    Expresa sentimientos, alabanzas y reflexiones
+                    mediante versos, imágenes y metáforas.
+                </strong>
+
+                <small>
+                    Suelta aquí el género correspondiente.
+                </small>
+
+            </div>
+
+
+            <div class="respuesta"
+                 data-respuesta="historico">
+
+                <strong>
+                    Relata acontecimientos, personajes y hechos
+                    importantes de un pueblo o comunidad.
+                </strong>
+
+                <small>
+                    Suelta aquí el género correspondiente.
+                </small>
+
+            </div>
+
+
+            <div class="respuesta"
+                 data-respuesta="profetico">
+
+                <strong>
+                    Presenta mensajes que llaman a la conversión,
+                    la justicia y la fidelidad a Dios.
+                </strong>
+
+                <small>
+                    Suelta aquí el género correspondiente.
+                </small>
+
+            </div>
+
+
+            <div class="respuesta"
+                 data-respuesta="sapiencial">
+
+                <strong>
+                    Reflexiona sobre la vida, la sabiduría,
+                    el sufrimiento y la conducta humana.
+                </strong>
+
+                <small>
+                    Suelta aquí el género correspondiente.
+                </small>
+
+            </div>
+
+
+            <div class="respuesta"
+                 data-respuesta="legendario">
+
+                <strong>
+                    Presenta relatos tradicionales con elementos
+                    extraordinarios que transmiten enseñanzas.
+                </strong>
+
+                <small>
+                    Suelta aquí el género correspondiente.
+                </small>
+
+            </div>
+
+
+            <div class="respuesta"
+                 data-respuesta="apocaliptico">
+
+                <strong>
+                    Utiliza visiones y símbolos para transmitir
+                    esperanza y hablar del bien y del mal.
+                </strong>
+
+                <small>
+                    Suelta aquí el género correspondiente.
+                </small>
+
+            </div>
+
+
+            <div class="respuesta"
+                 data-respuesta="mitologico">
+
+                <strong>
+                    Utiliza relatos simbólicos para explicar
+                    orígenes, creación y realidades sobrenaturales.
+                </strong>
+
+                <small>
+                    Suelta aquí el género correspondiente.
+                </small>
+
+            </div>
+
+        </section>
+
+    </div>
+
+
+    <div id="resultado"></div>
+
+
+    <button onclick="reiniciarJuego()">
+        🔄 Reiniciar juego
+    </button>
+
+</div>
+
+
+<footer>
+
+    📖 Actividad educativa — Géneros literarios de la Biblia
+
+</footer>
+
+
+<script>
+
+    let generoSeleccionado = null;
+
+    let puntos = 0;
+
+    let completados = 0;
+
+
+    /* ==========================================
+       ARRASTRAR LOS GÉNEROS
+       ========================================== */
+
+    const generos = document.querySelectorAll(".genero");
+
+    generos.forEach(genero => {
+
+        genero.addEventListener("dragstart", function(event) {
+
+            event.dataTransfer.setData(
+                "text/plain",
+                this.dataset.genero
+            );
+
+        });
+
+
+        /* Para celulares o selección con clic */
+
+        genero.addEventListener("click", function() {
+
+            if (this.classList.contains("completado")) {
+                return;
+            }
+
+            generos.forEach(g => {
+                g.classList.remove("seleccionado");
+            });
+
+            this.classList.add("seleccionado");
+
+            generoSeleccionado = this.dataset.genero;
+
+        });
+
+    });
+
+
+    /* ==========================================
+       ZONAS DE RESPUESTA
+       ========================================== */
+
+    const respuestas = document.querySelectorAll(".respuesta");
+
+
+    respuestas.forEach(respuesta => {
+
+
+        /* Arrastrar sobre la respuesta */
+
+        respuesta.addEventListener("dragover", function(event) {
+
+            event.preventDefault();
+
+            if (!this.classList.contains("correcta")) {
+
+                this.classList.add("encima");
+
+            }
+
+        });
+
+
+        respuesta.addEventListener("dragleave", function() {
+
+            this.classList.remove("encima");
+
+        });
+
+
+        /* Soltar */
+
+        respuesta.addEventListener("drop", function(event) {
+
+            event.preventDefault();
+
+            this.classList.remove("encima");
+
+            const genero = event.dataTransfer.getData(
+                "text/plain"
+            );
+
+            comprobarRespuesta(genero, this);
+
+        });
+
+
+        /* Clic en la respuesta */
+
+        respuesta.addEventListener("click", function() {
+
+            if (generoSeleccionado !== null) {
+
+                comprobarRespuesta(
+                    generoSeleccionado,
+                    this
+                );
+
+                generoSeleccionado = null;
+
+                generos.forEach(g => {
+                    g.classList.remove("seleccionado");
+                });
+
+            }
+
+        });
+
+    });
+
+
+    /* ==========================================
+       COMPROBAR RESPUESTA
+       ========================================== */
+
+    function comprobarRespuesta(genero, respuesta) {
+
+
+        /* Si ya está contestada */
+
+        if (respuesta.classList.contains("correcta")) {
+
+            return;
+
+        }
+
+
+        /* RESPUESTA CORRECTA */
+
+        if (genero === respuesta.dataset.respuesta) {
+
+            respuesta.classList.add("correcta");
+
+            respuesta.innerHTML =
+                "<strong>✅ ¡Correcto!</strong>" +
+                "<small>Muy bien, encontraste la combinación.</small>";
+
+
+            const elementoGenero =
+                document.querySelector(
+                    `.genero[data-genero="${genero}"]`
+                );
+
+
+            if (elementoGenero) {
+
+                elementoGenero.classList.add("completado");
+
+                elementoGenero.draggable = false;
+
+            }
+
+
+            puntos++;
+
+            completados++;
+
+
+            document.getElementById("puntos").textContent =
+                puntos;
+
+
+            if (completados === 8) {
+
+                document.getElementById("resultado").innerHTML =
+                    "🎉 ¡EXCELENTE! Completaste el juego " +
+                    "con 8 de 8 respuestas correctas. 🏆";
+
+            } else {
+
+                document.getElementById("resultado").innerHTML =
+                    "✅ ¡Correcto! Sigue así.";
+
+            }
+
+        }
+
+
+        /* RESPUESTA INCORRECTA */
+
+        else {
+
+            respuesta.classList.add("incorrecta");
+
+
+            document.getElementById("resultado").innerHTML =
+                "❌ Esa combinación no es correcta. " +
+                "¡Inténtalo nuevamente!";
+
+
+            setTimeout(function() {
+
+                respuesta.classList.remove("incorrecta");
+
+            }, 700);
+
+        }
+
+    }
+
+
+    /* ==========================================
+       REINICIAR
+       ========================================== */
+
+    function reiniciarJuego() {
+
+        puntos = 0;
+
+        completados = 0;
+
+        generoSeleccionado = null;
+
+
+        document.getElementById("puntos").textContent = "0";
+
+        document.getElementById("resultado").innerHTML = "";
+
+
+        /* Restaurar géneros */
+
+        generos.forEach(genero => {
+
+            genero.classList.remove("completado");
+
+            genero.classList.remove("seleccionado");
+
+            genero.draggable = true;
+
+        });
+
+
+        /* Restaurar respuestas */
+
+        respuestas.forEach(respuesta => {
+
+            respuesta.classList.remove("correcta");
+
+            respuesta.classList.remove("incorrecta");
+
+            respuesta.classList.remove("encima");
+
+        });
+
+
+        location.reload();
+
+    }
+
+</script>
+
+</body>
+</html>
